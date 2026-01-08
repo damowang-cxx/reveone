@@ -3,6 +3,17 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* Notion-like 主题变量 */
+  --notion-bg: #ffffff;
+  --notion-sidebar-bg: #f7f6f3;
+  --notion-text: #37352f;
+  --notion-text-secondary: #787774;
+  --notion-border: #e9e9e7;
+  --notion-hover: #f1f1ef;
+  --notion-selected: #e9e9e7;
+  --notion-blue: #2383e2;
+  --notion-blue-hover: #1a6bc7;
 }
 
 @theme inline {
@@ -10,17 +21,248 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  
+  /* Notion 主题颜色 */
+  --color-notion-bg: var(--notion-bg);
+  --color-notion-sidebar-bg: var(--notion-sidebar-bg);
+  --color-notion-text: var(--notion-text);
+  --color-notion-text-secondary: var(--notion-text-secondary);
+  --color-notion-border: var(--notion-border);
+  --color-notion-hover: var(--notion-hover);
+  --color-notion-selected: var(--notion-selected);
+  --color-notion-blue: var(--notion-blue);
+  --color-notion-blue-hover: var(--notion-blue-hover);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    
+    /* Dark theme */
+    --notion-bg: #1e1e1e;
+    --notion-sidebar-bg: #2e2e2e;
+    --notion-text: #ffffff;
+    --notion-text-secondary: #a0a0a0;
+    --notion-border: #3e3e3e;
+    --notion-hover: #2e2e2e;
+    --notion-selected: #3e3e3e;
+    --notion-blue: #4a9eff;
+    --notion-blue-hover: #6bb0ff;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--notion-sidebar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--notion-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--notion-text-secondary);
+}
+
+/* 动画工具类 */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+.fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+.slide-in-from-top-2 {
+  animation: slide-in-from-top 0.2s ease-out;
+}
+
+/* BlockNote 编辑器主题样式覆盖 */
+.bn-container {
+  background-color: var(--notion-bg) !important;
+  color: var(--notion-text) !important;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif;
+}
+
+/* 确保编辑器使用主题背景色 */
+.bn-editor {
+  background-color: var(--notion-bg) !important;
+  color: var(--notion-text) !important;
+}
+
+/* 块容器样式 - 移除白色背景 */
+.bn-block-content,
+.bn-block-content-wrapper,
+.bn-block[data-content-type],
+.bn-block[data-content-type] > div {
+  background-color: transparent !important;
+}
+
+/* 选中块的样式 */
+.bn-block[data-content-type]:hover {
+  background-color: var(--notion-hover) !important;
+  border-radius: 3px;
+}
+
+/* 块选中时的样式 */
+.bn-block[data-content-type][data-selected="true"] {
+  background-color: var(--notion-selected) !important;
+}
+
+/* 段落块样式 */
+.bn-block[data-content-type="paragraph"] {
+  background-color: transparent !important;
+}
+
+.bn-block[data-content-type="paragraph"]:hover {
+  background-color: var(--notion-hover) !important;
+}
+
+/* 标题块样式 */
+.bn-block[data-content-type="heading"] {
+  background-color: transparent !important;
+}
+
+.bn-block[data-content-type="heading"]:hover {
+  background-color: var(--notion-hover) !important;
+}
+
+/* 列表块样式 */
+.bn-block[data-content-type="bulletListItem"],
+.bn-block[data-content-type="numberedListItem"] {
+  background-color: transparent !important;
+}
+
+.bn-block[data-content-type="bulletListItem"]:hover,
+.bn-block[data-content-type="numberedListItem"]:hover {
+  background-color: var(--notion-hover) !important;
+}
+
+/* 确保所有文本使用主题颜色 */
+.bn-block-content,
+.bn-block-content p,
+.bn-block-content h1,
+.bn-block-content h2,
+.bn-block-content h3,
+.bn-block-content h4,
+.bn-block-content h5,
+.bn-block-content h6 {
+  color: var(--notion-text) !important;
+}
+
+/* 深色主题下的特殊处理 */
+.bn-container[data-color-scheme="dark"] {
+  background-color: var(--notion-bg) !important;
+  color: var(--notion-text) !important;
+}
+
+.bn-container[data-color-scheme="dark"] .bn-editor {
+  background-color: var(--notion-bg) !important;
+  color: var(--notion-text) !important;
+}
+
+/* 赛博朋克主题特殊样式 */
+:root[data-theme="cyberpunk"] {
+  /* 添加霓虹发光效果 */
+  --neon-glow: 0 0 10px var(--notion-blue), 0 0 20px var(--notion-blue), 0 0 30px var(--notion-blue);
+  --neon-glow-strong: 0 0 15px var(--notion-blue), 0 0 30px var(--notion-blue), 0 0 45px var(--notion-blue);
+}
+
+/* 赛博朋克主题下的滚动条 */
+:root[data-theme="cyberpunk"] ::-webkit-scrollbar-track {
+  background: var(--notion-sidebar-bg);
+  border-left: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+:root[data-theme="cyberpunk"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--notion-blue), var(--notion-blue-hover));
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+  border-radius: 4px;
+}
+
+:root[data-theme="cyberpunk"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--notion-blue-hover), var(--notion-blue));
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+/* 赛博朋克主题下的边框发光效果 */
+:root[data-theme="cyberpunk"] .bn-block[data-content-type]:hover {
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.3) !important;
+  border-left: 1px solid rgba(0, 255, 255, 0.3) !important;
+}
+
+:root[data-theme="cyberpunk"] .bn-block[data-content-type][data-selected="true"] {
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5) !important;
+  border-left: 2px solid var(--notion-blue) !important;
+}
+
+/* 赛博朋克主题下的按钮和输入框 */
+:root[data-theme="cyberpunk"] button:hover,
+:root[data-theme="cyberpunk"] input:focus {
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4) !important;
+}
+
+:root[data-theme="cyberpunk"] button:active {
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.6) inset !important;
+}
+
+/* 赛博朋克主题下的边框 */
+:root[data-theme="cyberpunk"] .border-r,
+:root[data-theme="cyberpunk"] .border-b,
+:root[data-theme="cyberpunk"] .border {
+  border-color: rgba(0, 255, 255, 0.3) !important;
+}
+
+/* 赛博朋克主题下的选中项 */
+:root[data-theme="cyberpunk"] [class*="bg-\[var\(--notion-selected\)\]"] {
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.3) inset !important;
+  border-left: 2px solid var(--notion-blue) !important;
+}
+
+/* 赛博朋克主题下的链接和强调文本 */
+:root[data-theme="cyberpunk"] a,
+:root[data-theme="cyberpunk"] [class*="text-\[var\(--notion-blue\)\]"] {
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+/* 赛博朋克主题下的输入框聚焦效果 */
+:root[data-theme="cyberpunk"] input:focus,
+:root[data-theme="cyberpunk"] textarea:focus {
+  border-color: var(--notion-blue) !important;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4), inset 0 0 5px rgba(0, 255, 255, 0.1) !important;
 }
